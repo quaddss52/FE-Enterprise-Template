@@ -1,6 +1,6 @@
 "use client";
 import { useToast } from "@/hooks/useToast";
-import { useAuthStore } from "@/stores/auth";
+import { useStore } from "@/store";
 
 import { useEffect, useState } from "react";
 import { Toaster } from "sonner";
@@ -8,7 +8,7 @@ import { Toaster } from "sonner";
 export default function ToastRoot() {
   const [hasMounted, setHasMounted] = useState(false);
   const toaster = useToast();
-  const { toast, setToast } = useAuthStore();
+  const { toast, setToast } = useStore();
 
   useEffect(() => {
     setHasMounted(true);

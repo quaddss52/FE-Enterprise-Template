@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/stores/auth";
+import { useStore } from "@/store";
 import Image from "next/image";
 
 interface Character {
@@ -32,7 +32,7 @@ interface CharacterCardProps {
 }
 
 export default function CharacterCard({ character }: CharacterCardProps) {
-  const { setToast } = useAuthStore();
+  const { setToast } = useStore();
   const getStatusColor = (status: string) => {
     switch (status.toLowerCase()) {
       case "alive":

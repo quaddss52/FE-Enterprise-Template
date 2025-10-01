@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -119,4 +118,51 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Design tokens */
+@theme {
+  /* fonts -> gives you font-urban, font-inter, font-manrope */
+  --font-urban: "Urbanist";
+  --font-inter: "Inter";
+  --font-manrope: Manrope, sans-serif;
+
+  /* colors -> gives you bg-lightest-grey, text-primary, etc. */
+  --color-lightest-grey: #fcfcfc;
+  --color-light-grey: #eaecf0;
+  --color-mid-grey: #8697a2;
+  --color-dark-grey: #667085;
+  --color-dark-grey-fade: #66708550;
+  --color-dark-txt: #595959;
+  --color-success-bg: #ecfdf3;
+  --color-neutral-bg: #fffaf5;
+  --color-error-bg: #ffe9e9;
+  --color-success: #027a48;
+  --color-error: #f13636;
+  --color-warning: #fa642e;
+  --color-info: #3fbdf3;
+  --color-primary1: #5a95b3;
+  --color-secondary: #31abf2;
+  --color-secondary1: #1c638c;
+  --color-criteria-bg: #e3e5fe;
+}
+
+/* Your gradient helpers (optional utility names) */
+@utility bg-primary-gradient {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-gradient-start, var(--color-primary)),
+    var(--color-gradient-end, var(--color-secondary))
+  );
+}
+@utility bg-secondary-gradient {
+  background-image: linear-gradient(
+    to top,
+    var(--color-gradient-start, var(--color-primary)),
+    var(--color-gradient-end, var(--color-secondary))
+  );
+}
+::-webkit-scrollbar {
+  display: none;
+  /* color: var(--color-gradient-end); */
 }
